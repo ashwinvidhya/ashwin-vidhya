@@ -129,12 +129,18 @@ img{max-width:100%;display:block}
 .invite{position:relative;background:var(--lattice), var(--ink);padding:70px 0 90px;text-align:center}
 .orn{display:block;margin:0 auto 22px;width:min(300px,70vw);height:auto}
 .invite .lead{font-style:italic;font-size:1.45rem;max-width:34ch;margin:0 auto 38px}
-.pair{display:grid;gap:34px;grid-template-columns:1fr;max-width:760px;margin:0 auto}
+.pair{display:grid;grid-template-columns:1fr;gap:4px;max-width:760px;margin:0 auto;align-items:center}
+.pair-amp{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0;font:400 clamp(2.4rem,9vw,3.4rem)/1 var(--display);color:var(--gold)}
+.pair-amp::before,.pair-amp::after{content:"";width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.pair-amp::after{transform:scaleX(-1)}
 .person h3{font-size:clamp(2.2rem,8vw,3.2rem);color:var(--gold-hi)}
 .person p{margin-top:6px}
 .person .of{font-style:italic;opacity:.9}
 .person .par{font-weight:600;font-size:1.4rem}
-@media (min-width:720px){.pair{grid-template-columns:1fr 1fr;gap:60px;position:relative}.pair::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;border-left:1px solid rgba(212,162,60,.5)}}
+@media (min-width:720px){.pair{grid-template-columns:1fr auto 1fr;gap:36px}
+  .pair-amp{flex-direction:column;align-self:stretch;margin:0;gap:12px}
+  .pair-amp::before,.pair-amp::after{width:1px;height:auto;flex:1;min-height:30px;background:linear-gradient(transparent,var(--gold))}
+  .pair-amp::after{transform:scaleY(-1)}}
 
 /* ================= STORY ================= */
 .story{position:relative;padding:80px 0 100px;overflow:hidden;background:radial-gradient(90% 70% at 20% 30%, #5A0E1B 0%, #2A0710 55%, #12060A 100%)}
@@ -328,6 +334,7 @@ textarea{min-height:110px;resize:vertical}
         <p class="of">son of</p>
         <p class="par">Venkatesh &amp; Pramila</p>
       </div>
+      <div class="pair-amp" aria-hidden="true">&amp;</div>
       <div class="person">
         <h3>Vidhya</h3>
         <p class="of">daughter of</p>
@@ -363,7 +370,7 @@ textarea{min-height:110px;resize:vertical}
   <canvas id="fw" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2>Three days of celebration</h2>
-    <p class="sub">From Coimbatore to the hills of Ooty, we would love to have you at every one.</p>
+    <p class="sub">From Coimbatore to the hills of Ooty, we’d love to have you be a part of every moment.</p>
     <div class="count">
       <p id="cdLabel">The muhurtham begins in</p>
       <div class="clock" id="clock">
